@@ -1,6 +1,6 @@
 // Plazuela del Country — volumetría 3D del proyecto sobre el lote.
 // Unidades en metros. Ejes: x = frente (Carrera 19 B), z = fondo (+z hacia la calle), y = altura.
-// Datos de licencia: lote 16,5 x 26,5 m · antejardín 5,0 m · aislamiento posterior 5,30 m ·
+// Datos de licencia: lote 16,5 x 26,5 m · antejardín 5,0 m · aislamiento posterior 5,0 m ·
 // voladizo 0,80 m · altura máx. 21,75 m · 2 sótanos · 7 pisos (1 no habitable + 6).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
@@ -18,7 +18,7 @@ if (!stage || !webglOK()) {
 }
 
 function init() {
-  const LOT_W = 16.5, LOT_D = 26.5, ANTE = 5.0, REAR = 5.3, VOL = 0.8;
+  const LOT_W = 16.5, LOT_D = 26.5, ANTE = 5.0, REAR = 5.0, VOL = 0.8;
   const FRONT = 0, BACK = -LOT_D;
   const B_FRONT = FRONT - ANTE, B_BACK = BACK + REAR;           // huella del edificio
   const H1 = 3.6, HT = 2.95, H7 = 3.4;                         // alturas de piso

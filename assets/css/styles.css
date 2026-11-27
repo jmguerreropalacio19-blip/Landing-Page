@@ -150,7 +150,7 @@ h1 em, h2 em { font-style: italic; color: var(--brass); font-weight: 500; }
 .m-radio-t { font: 600 12px var(--sans); fill: var(--brass); }
 .m-arrow { stroke: #8a6a35; stroke-width: 3; fill: none; marker-end: none; stroke-dasharray: 2 8; stroke-linecap: round; }
 .m-acc-t { font: 700 12px var(--sans); fill: #8a6a35; }
-.m-tm rect { fill: #b23a2e; } .m-tm text { font: 800 11px var(--sans); fill: #fff; text-anchor: middle; } .m-tm-t { font: 600 12px var(--sans); fill: #b23a2e; }
+.m-tm rect { fill: #b23a2e; } .m-tm text { font: 800 11px var(--sans); fill: #fff; text-anchor: middle; } .m-tm .m-tm-t { font: 600 12px var(--sans); fill: #b23a2e; text-anchor: start; }
 .m-poi g { cursor: pointer; } .m-poi circle { fill: var(--navy); stroke: #fff; stroke-width: 2.5; transition: r .2s; }
 .m-poi text { font: 700 13px var(--sans); fill: #fff; text-anchor: middle; pointer-events: none; }
 .m-poi g.is-hl circle { fill: var(--brass); r: 18; }

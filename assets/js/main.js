@@ -4,8 +4,8 @@
   const CONFIG = {
     // Correo que recibe las solicitudes (vía FormSubmit; el primer envío llega con un enlace de activación)
     email: 'gerencia@negociosgyl.com',
-    // Tras activar FormSubmit puede reemplazar el correo por el alias que ellos entregan para no exponerlo en la página
-    formEndpoint: 'https://formsubmit.co/ajax/gerencia@negociosgyl.com',
+    // Alias de FormSubmit (entrega en gerencia@negociosgyl.com sin exponer el correo en el formulario)
+    formEndpoint: 'https://formsubmit.co/ajax/04be412f55bc2ccceeebfee155dd7d81',
     // Celular para el aviso por WhatsApp, formato internacional sin '+' (Colombia 57 + 310 395 5790)
     whatsapp: '573103955790',
     // Aviso automático por WhatsApp (CallMeBot) cuando llega una solicitud.

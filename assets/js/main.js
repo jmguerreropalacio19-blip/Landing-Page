@@ -7,7 +7,10 @@
     // Tras activar FormSubmit puede reemplazar el correo por el alias que ellos entregan para no exponerlo en la página
     formEndpoint: 'https://formsubmit.co/ajax/gerencia@negociosgyl.com',
     // Celular para el aviso por WhatsApp, formato internacional sin '+' (Colombia 57 + 310 395 5790)
-    whatsapp: '573103955790'
+    whatsapp: '573103955790',
+    // Aviso automático por WhatsApp (CallMeBot) cuando llega una solicitud.
+    // Pegue aquí la apikey que CallMeBot envía al activar el número; vacío = sin aviso.
+    callmebotApiKey: ''
   };
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -122,17 +125,19 @@
   const waBtn = $('#waDirect');
   if (waBtn) waBtn.href = waLink('Hola, me interesa recibir información de Plazuela del Country.');
 
+  // Aviso corto al WhatsApp del equipo: solo informa que llegó un correo (sin datos del prospecto).
+  function notifyWhatsApp() {
+    if (!CONFIG.callmebotApiKey) return;
+    const text = 'Plazuela del Country: llegó una nueva solicitud de un prospecto al correo ' + CONFIG.email + '. Revise la bandeja de entrada.';
+    const url = `https://api.callmebot.com/whatsapp.php?phone=${CONFIG.whatsapp}&text=${encodeURIComponent(text)}&apikey=${encodeURIComponent(CONFIG.callmebotApiKey)}`;
+    fetch(url, { mode: 'no-cors' }).catch(() => {});
+  }
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
-    const body = `Nombre: ${d.nombre}\nEmpresa: ${d.empresa || '-'}\nCorreo: ${d.correo}\nTeléfono: ${d.telefono || '-'}\nPerfil: ${d.perfil}\n\n${d.mensaje}`;
-    const waText = `Nueva solicitud – Plazuela del Country\n\n${body}`;
 
-    // 1) Aviso por WhatsApp: se abre en el mismo clic para que el navegador no lo bloquee
-    const waWin = window.open(waLink(waText), '_blank');
-    if (waWin) waWin.opener = null;
-
-    // 2) Envío automático al correo
+    // Envío automático al correo
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; msg.style.color = ''; msg.textContent = 'Enviando…';
     try {
@@ -148,12 +153,11 @@
       const out = await res.json().catch(() => ({}));
       if (!res.ok || out.success === 'false' || out.success === false) throw new Error(out.message || 'error');
       form.reset();
-      msg.innerHTML = waWin
-        ? 'Gracias. Recibimos su solicitud y le escribiremos pronto. Para avisarnos también por WhatsApp, envíe el mensaje que abrimos en la otra pestaña.'
-        : `Gracias. Recibimos su solicitud y le escribiremos pronto. <a href="${waLink(waText)}" target="_blank" rel="noopener">Avísenos también por WhatsApp</a>.`;
+      msg.textContent = 'Gracias. Recibimos su solicitud y le escribiremos pronto.';
+      notifyWhatsApp();
     } catch {
       msg.style.color = '#b23a2e';
-      msg.innerHTML = `No pudimos enviar el correo en este momento. Escríbanos a <a href="mailto:${CONFIG.email}">${CONFIG.email}</a> o <a href="${waLink(waText)}" target="_blank" rel="noopener">por WhatsApp</a>.`;
+      msg.innerHTML = `No pudimos enviar el correo en este momento. Escríbanos a <a href="mailto:${CONFIG.email}">${CONFIG.email}</a> o <a href="${waLink('Hola, me interesa recibir información de Plazuela del Country.')}" target="_blank" rel="noopener">por WhatsApp</a>.`;
     } finally { btn.disabled = false; }
   });
 })();

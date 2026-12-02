@@ -329,6 +329,12 @@ h1 em, h2 em { font-style: italic; color: var(--brass); font-weight: 500; }
 /* CONTACT */
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
 .contact h2 { font-size: clamp(32px, 3.8vw, 50px); color: var(--navy); }
+.contact__direct { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
+.contact__direct .link-arrow { margin: 0; }
+.btn--wa { background: #1f8f4e; border-color: #1f8f4e; }
+.btn--wa:hover { background: #18763f; }
+.btn--wa svg { width: 18px; height: 18px; fill: currentColor; }
+.contact__msg a { color: inherit; font-weight: 600; }
 .contact__logo { margin-top: 36px; width: 220px; height: auto; }
 .contact__form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: var(--white); padding: 28px; border-radius: var(--r); box-shadow: var(--shadow); }
 .contact__form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }

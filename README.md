@@ -40,8 +40,13 @@ node tools/encrypt-dataroom.mjs "NuevaClaveSegura"
 
 Después publique el `assets/data/dataroom.enc.json` resultante.
 
+## Formulario de contacto
+
+- **Correo:** las solicitudes se envían automáticamente a gerencia@negociosgyl.com a través de [FormSubmit](https://formsubmit.co), que es gratuito y no requiere servidor. La **primera** solicitud llega con un correo de activación: hay que abrirlo y hacer clic en *Activate Form*. Desde ese momento llegan todas.
+- **WhatsApp:** al enviar el formulario se abre WhatsApp con el mensaje listo para el número 310 395 5790. El visitante solo tiene que darle *Enviar*. También hay un botón directo de WhatsApp en la sección de contacto.
+- La configuración está en `CONFIG`, en `assets/js/main.js`.
+
 ## Pendientes antes de publicar
 
-- **Contacto**: completar `CONFIG.email` y/o `CONFIG.whatsapp` en `assets/js/main.js`.
 - **Distancias del mapa**: son aproximadas y conviene verificarlas.
 - **Cifras de cargas (190 frente a 555)**: confirmarlas con el concepto de norma de la curaduría.

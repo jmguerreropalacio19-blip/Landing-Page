@@ -42,7 +42,7 @@ Después publique el `assets/data/dataroom.enc.json` resultante.
 
 ## Formulario de contacto
 
-- **Correo:** las solicitudes se envían automáticamente a gerencia@negociosgyl.com a través de [FormSubmit](https://formsubmit.co), que es gratuito y no requiere servidor. La **primera** solicitud llega con un correo de activación: hay que abrirlo y hacer clic en *Activate Form*. Desde ese momento llegan todas.
+- **Correo:** las solicitudes se envían automáticamente al correo de gerencia a través de [FormSubmit](https://formsubmit.co), que es gratuito y no requiere servidor. La **primera** solicitud llega con un correo de activación: hay que abrirlo y hacer clic en *Activate Form*. Desde ese momento llegan todas.
 - **Aviso por WhatsApp:** cuando el correo se envía bien, llega automáticamente al 310 395 5790 un mensaje corto avisando que hay una nueva solicitud. No incluye datos del prospecto. Usa [CallMeBot](https://www.callmebot.com) y se activa así:
   1. Desde el celular 310 395 5790, agregue el número de CallMeBot que indica su página (sección *WhatsApp API*) y envíele por WhatsApp: `I allow callmebot to send me messages`
   2. CallMeBot responde con una **apikey**.

@@ -3,8 +3,7 @@
   // ---- Configuración de contacto: completar antes de publicar ----
   const CONFIG = {
     // Correo que recibe las solicitudes (vía FormSubmit; el primer envío llega con un enlace de activación)
-    email: 'gerencia@negociosgyl.com',
-    // Alias de FormSubmit (entrega en gerencia@negociosgyl.com sin exponer el correo en el formulario)
+    // Alias de FormSubmit: entrega en el correo de gerencia sin exponer la dirección en la página
     formEndpoint: 'https://formsubmit.co/ajax/04be412f55bc2ccceeebfee155dd7d81',
     // Celular para el aviso por WhatsApp, formato internacional sin '+' (Colombia 57 + 310 395 5790)
     whatsapp: '573103955790',
@@ -128,7 +127,7 @@
   // Aviso corto al WhatsApp del equipo: solo informa que llegó un correo (sin datos del prospecto).
   function notifyWhatsApp() {
     if (!CONFIG.callmebotApiKey) return;
-    const text = 'Plazuela del Country: llegó una nueva solicitud de un prospecto al correo ' + CONFIG.email + '. Revise la bandeja de entrada.';
+    const text = 'Plazuela del Country: llegó una nueva solicitud de un prospecto al correo de gerencia. Revise la bandeja de entrada.';
     const url = `https://api.callmebot.com/whatsapp.php?phone=${CONFIG.whatsapp}&text=${encodeURIComponent(text)}&apikey=${encodeURIComponent(CONFIG.callmebotApiKey)}`;
     fetch(url, { mode: 'no-cors' }).catch(() => {});
   }
@@ -157,7 +156,7 @@
       notifyWhatsApp();
     } catch {
       msg.style.color = '#b23a2e';
-      msg.innerHTML = `No pudimos enviar el correo en este momento. Escríbanos a <a href="mailto:${CONFIG.email}">${CONFIG.email}</a> o <a href="${waLink('Hola, me interesa recibir información de Plazuela del Country.')}" target="_blank" rel="noopener">por WhatsApp</a>.`;
+      msg.innerHTML = `No pudimos enviar su solicitud en este momento. Por favor intente de nuevo o escríbanos <a href="${waLink('Hola, me interesa recibir información de Plazuela del Country.')}" target="_blank" rel="noopener">por WhatsApp</a>.`;
     } finally { btn.disabled = false; }
   });
 })();

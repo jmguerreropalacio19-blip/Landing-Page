@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Emprendiendo desde la fe: taller de oración para emprendedores. 12 sesiones que unen oración, Palabra y herramientas de gerencia. COV Mar Adentro 2026.">
+<title>Emprendiendo desde la fe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, sereno y cálido: una invitación parroquial
+   IDEA "Rema mar adentro" (Lc 5,4): una barca que sale al amanecer, como el emprendedor que se lanza con Dios
+   PICTURE escena ilustrada de barca de pescadores en mar abierto al amanecer, con la cruz en el mástil
+   COLOUR azul mar #1d5a86, arena #f4ead8, coral amanecer #ee8455, tinta #10263a
+   TYPE Marcellus (inscripción romana de templo) + Source Sans 3
+   LAYOUT laptop: título arriba a la izquierda sobre el cielo, barca a la derecha, escena a todo el ancho; móvil: título, escena, botones */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#0d1c2a);--ink:light-dark(#10263a,#eef1f4);--soft:light-dark(#4a5d6e,#a9b8c6);--sea:light-dark(#1d5a86,#3d86bb);--sea2:light-dark(#14476d,#1c4a6e);--sand:light-dark(#f4ead8,#162a3c);--coral:light-dark(#d8693a,#f29a6e);--line:light-dark(#dfd3bd,#2b4257);--card:light-dark(#ffffff,#13283a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:.5em}
+h3{font-size:22px}
+p{margin:0 0 1em}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lead{font-size:19px;color:var(--soft);max-width:62ch}
+nav{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:calc(env(safe-area-inset-top,0px) + 16px) max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px));color:#fff}
+nav b{font-family:Marcellus,serif;font-weight:400;font-size:19px}
+nav div{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+nav div a{text-decoration:none;opacity:.92}
+nav div a:hover{opacity:1;text-decoration:underline}
+.hero{position:relative;color:#fff;min-height:min(100svh,860px);display:grid;grid-template-rows:1fr auto;background:#2a5c86}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;z-index:1;padding:calc(env(safe-area-inset-top,0px) + 110px) max(5vw,16px,env(safe-area-inset-right,0px)) 40px max(5vw,16px,env(safe-area-inset-left,0px));max-width:1240px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(44px,7vw,84px);max-width:11ch;text-shadow:0 1px 18px rgba(16,38,58,.35)}
+.hero .sub{font-size:clamp(18px,2vw,22px);max-width:34ch;margin-top:18px;text-shadow:0 1px 10px rgba(16,38,58,.45)}
+.verse{font-family:Marcellus,serif;font-size:17px;margin-top:22px;opacity:.95}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--coral);color:#fff}
+.btn.main:hover{filter:brightness(1.07)}
+.btn.ghost{border-color:#fff;color:#fff;background:rgba(16,38,58,.18)}
+.btn.ghost:hover{background:rgba(16,38,58,.35)}
+.facts{position:relative;z-index:1;background:rgba(10,30,48,.72);padding:18px max(5vw,16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
+.facts ul{list-style:none;margin:0 auto;padding:0;max-width:1240px;display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px}
+.facts strong{display:block;font-family:Marcellus,serif;font-weight:400;font-size:30px;line-height:1.1}
+.facts span{font-size:15px;opacity:.88}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.who article{border-top:3px solid var(--sea);padding-top:16px}
+.who article:nth-child(3){border-color:var(--coral)}
+.who h3{margin-bottom:8px}
+.sandb{background:var(--sand)}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.wheel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wheel div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+.wheel svg{width:40px;height:40px;display:block;margin-bottom:10px}
+.wheel b{display:block;font-size:18px}
+.wheel small{font-size:15px;color:var(--soft);line-height:1.45;display:block;margin-top:4px}
+.hours{margin-top:16px;display:flex;height:40px;border-radius:10px;overflow:hidden;font-size:14px;font-weight:600;color:#fff}
+.hours span{display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center}
+.grid12{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.ses{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;display:flex;flex-direction:column}
+.ses .n{font-family:Marcellus,serif;font-size:42px;line-height:1;color:var(--sea)}
+.ses h3{font-size:21px;margin:10px 0 10px}
+.ses .tec{font-size:15px;color:var(--soft);margin-bottom:10px}
+.ses .pal{font-size:15px;margin:0 0 10px;padding-left:12px;border-left:2px solid var(--coral)}
+.ses details{margin-top:auto;font-size:15px}
+.ses summary{cursor:pointer;font-weight:600;color:var(--sea);padding-block:6px}
+.ses details p{margin:6px 0 0}
+.saints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 26px;margin-top:22px;padding:0;list-style:none}
+.saints li{padding-block:10px;border-bottom:1px solid var(--line)}
+.saints b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:20px}
+.saints span{font-size:15px;color:var(--soft)}
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-size:16px}
+.priest{background:var(--sea2);color:#fff}
+.priest .lead{color:#dbe7f1}
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px;margin-top:22px;padding:0;list-style:none}
+.plist li{padding-left:28px;position:relative}
+.plist li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--coral)}
+.formwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:10px;padding:11px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sea);outline-offset:1px}
+textarea{min-height:96px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:20px;height:20px;margin-top:2px;flex:none}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{display:flex;gap:8px;align-items:center;font-weight:400;border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin:0;cursor:pointer}
+.radios input{width:auto;margin:0}
+.radios label:has(input:checked){border-color:var(--sea);background:color-mix(in srgb,var(--sea) 12%,transparent)}
+#msg{font-size:15px;margin:0}
+#msg.ok{color:light-dark(#1f6b3c,#7fd39e);font-weight:600}
+#msg.err{color:var(--coral);font-weight:600}
+.note{font-size:14px;color:var(--soft)}
+footer{background:#10263a;color:#dbe4ec;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+footer b{font-family:Marcellus,serif;font-weight:400;font-size:20px;color:#fff}
+@media(max-width:900px){.grid12{grid-template-columns:repeat(2,minmax(0,1fr))}.how,.team,.formwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){nav div{display:none}.who,.grid12,.saints,.plist,.wheel{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.hero .txt{padding-bottom:210px}.facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}.facts strong{font-size:26px}.hours{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){#boat{animation:rock 6s ease-in-out infinite;transform-origin:center bottom;transform-box:fill-box}@keyframes rock{50%{transform:rotate(-1.6deg) translateY(3px)}}}
+</style>
+</head>
+<body>
+
+
+<header class="hero" id="inicio">
+  <svg id="scene" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <nav><b>Emprendiendo desde la fe</b><div><a href="#para-quien">Para quién</a><a href="#como">Cómo funciona</a><a href="#sesiones">Sesiones</a><a href="#nosotros">Quiénes somos</a><a href="#inscripcion">Inscripción</a></div></nav>
+  <div class="txt">
+    <h1>Emprendiendo desde la fe</h1>
+    <p class="sub">Taller de oración para emprendedores. Doce encuentros para poner tu proyecto en manos de Dios y darle bases sólidas.</p>
+    <p class="verse">«Rema mar adentro y echen las redes» · <span style="white-space:nowrap">Lc 5, 4</span></p>
+    <div class="cta"><a class="btn main" href="#inscripcion">Quiero participar</a><a class="btn ghost" href="#parrocos">Llevarlo a mi parroquia</a></div>
+  </div>
+  <div class="facts"><ul>
+    <li><strong>12</strong><span>sesiones semanales</span></li>
+    <li><strong>2 horas</strong><span>por encuentro</span></li>
+    <li><strong>3 meses</strong><span>de piloto en 2026</span></li>
+    <li><strong>Gratuito</strong><span>servicio samaritano*</span></li>
+  </ul></div>
+</header>
+
+<section class="band" id="para-quien"><div class="in">
+  <h2>Para quién es</h2>
+  <p class="lead">Para laicos de la parroquia que se sienten llamados a emprender y quieren vivir su vida empresarial desde los valores del Evangelio.</p>
+  <div class="who">
+    <article><h3>Quien sueña con emprender</h3><p>Tienes una idea o una inquietud y no sabes por dónde empezar. Aprenderás a discernirla en oración y a darle los primeros pasos con método.</p></article>
+    <article><h3>Quien ya emprendió</h3><p>Tu negocio está en marcha y enfrentas decisiones, crisis o cansancio. Encontrarás herramientas de gerencia y una comunidad que ora contigo.</p></article>
+    <article><h3>El párroco y su comunidad</h3><p>Una propuesta pastoral concreta para acompañar a los fieles en su trabajo diario, servida por laicos y sin costo para la parroquia.</p></article>
+  </div>
+</div></section>
+
+<section class="band sandb" id="como"><div class="in how">
+  <div>
+    <h2>Cómo funciona</h2>
+    <p class="lead">Cada sesión une la meditación de la Palabra con conceptos de alta gerencia, promoviendo la oración y la confianza en la Providencia frente a los retos del mundo empresarial.</p>
+    <p>Un piloto de tres meses, con un encuentro semanal de dos horas. Se enseña a orar y a pedir la guía de Dios, se explora qué dice la Biblia sobre emprender y se trabajan herramientas técnicas que el emprendedor puede aplicar esa misma semana.</p>
+    <p class="note">Distribución orientativa de cada encuentro:</p>
+    <div class="hours" role="img" aria-label="Oración 30 minutos, herramienta de gerencia 60 minutos, Palabra y compromiso 30 minutos">
+      <span style="width:25%;background:var(--sea2)">Oración</span><span style="width:50%;background:var(--sea)">Herramienta de gerencia</span><span style="width:25%;background:var(--coral)">Palabra y compromiso</span>
+    </div>
+  </div>
+  <div class="wheel">
+    <div><svg viewBox="0 0 40 40"><path d="M20 4v32M10 14h20" stroke="var(--sea)" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg><b>Oración</b><small>Aprender a orar y a consagrar el proyecto a Dios.</small></div>
+    <div><svg viewBox="0 0 40 40"><path d="M6 10c5-2 10-2 14 2 4-4 9-4 14-2v22c-5-2-10-2-14 2-4-4-9-4-14-2z" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linejoin="round"/><path d="M20 12v22" stroke="var(--coral)" stroke-width="3"/></svg><b>Palabra</b><small>Pasajes bíblicos que iluminan cada etapa de la empresa.</small></div>
+    <div><svg viewBox="0 0 40 40"><rect x="6" y="22" width="6" height="12" rx="1" fill="var(--sea)"/><rect x="17" y="14" width="6" height="20" rx="1" fill="var(--sea)"/><rect x="28" y="6" width="6" height="28" rx="1" fill="var(--sea)"/></svg><b>Gerencia</b><small>Lean Startup, Design Thinking, finanzas, liderazgo y más.</small></div>
+  </div>
+</div></section>
+
+<section class="band" id="sesiones"><div class="in">
+  <h2>Las 12 sesiones</h2>
+  <p class="lead">Un camino que va de la vocación de emprender hasta los testigos que unieron santidad y empresa.</p>
+  <div class="grid12" id="grid12"></div>
+  <h3 style="margin-top:44px">Testigos que estudiaremos en la sesión 12</h3>
+  <ul class="saints">
+    <li><b>San José</b><span>Excelencia técnica y provisión familiar</span></li>
+    <li><b>Enrique Shaw</b><span>Siervo de Dios. Empresa humanista y amor por el trabajador</span></li>
+    <li><b>Jules Rimet</b><span>Innovación global inspirada en la dignidad humana</span></li>
+    <li><b>San Homobono</b><span>Ética comercial inquebrantable en la Edad Media</span></li>
+    <li><b>Santa Zélie Martin</b><span>Liderazgo de una pequeña empresa y santidad familiar</span></li>
+    <li><b>San Maximiliano Kolbe</b><span>Medios y emprendimiento editorial para evangelizar</span></li>
+  </ul>
+</div></section>
+
+<section class="band sandb" id="nosotros"><div class="in team">
+  <div>
+    <h2>Quiénes somos</h2>
+    <p class="lead">Diez católicos de profesiones distintas, unidos por la búsqueda de Dios.</p>
+    <p>Todos hicimos el Taller de Oración y Vida del P. Ignacio Larrañaga, y de esa experiencia nació el deseo de servir. Hemos trabajado en servicios y en mercados masivos, en empresa privada y en lo público. Ponemos lo aprendido al servicio de quien emprende, como el buen samaritano: sin pedir nada a cambio.</p>
+  </div>
+  <div class="chips" aria-label="Profesiones del equipo">
+    <span>Marketing</span><span>Ingeniería civil</span><span>Comunicación social</span><span>Diseño industrial</span><span>Ingeniería mecánica y desarrollo de productos</span><span>Medicina interna</span><span>Fisioterapia</span><span>Administración pública</span><span>Ingeniería industrial con MBA</span>
+  </div>
+</div></section>
+
+<section class="band priest" id="parrocos"><div class="in">
+  <h2>Para los párrocos</h2>
+  <p class="lead">Si cree que este taller puede servir a su comunidad, lo llevamos a su parroquia.</p>
+  <ul class="plist">
+    <li>El equipo prepara y facilita las doce sesiones con su material.</li>
+    <li>La parroquia ofrece un salón y la convocatoria entre sus fieles.</li>
+    <li>Horario y día se acuerdan con usted, según la vida parroquial.</li>
+    <li>Cada sesión abre y cierra en oración; usted es bienvenido a acompañarla.</li>
+  </ul>
+  <div class="cta"><a class="btn main" href="#inscripcion">Solicitar el taller</a></div>
+</div></section>
+
+<section class="band" id="inscripcion"><div class="in formwrap">
+  <div>
+    <h2>Inscripción</h2>
+    <p class="lead">Déjanos tus datos y te contactaremos con la fecha y el lugar del próximo grupo.</p>
+    <p>Si eres párroco o agente pastoral, marca esa opción y cuéntanos de tu parroquia para coordinar una visita.</p>
+    <p class="note">* Fechas, lugar y modalidad se confirman con cada parroquia.</p>
+  </div>
+  <form id="f" novalidate>
+    <div class="full"><label>Me inscribo como</label>
+      <div class="radios" id="perfil">
+        <label><input type="radio" name="perfil" value="Quiero emprender" checked> Quiero emprender</label>
+        <label><input type="radio" name="perfil" value="Ya emprendo"> Ya emprendo</label>
+        <label><input type="radio" name="perfil" value="Párroco o agente pastoral"> Párroco o agente pastoral</label>
+      </div></div>
+    <div><label for="nombre">Nombre completo</label><input id="nombre" autocomplete="name" required></div>
+    <div><label for="tel">Celular / WhatsApp</label><input id="tel" type="tel" autocomplete="tel" required></div>
+    <div><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email"></div>
+    <div><label for="ciudad">Ciudad</label><input id="ciudad" autocomplete="address-level2"></div>
+    <div class="full"><label for="parroquia">Parroquia</label><input id="parroquia" required></div>
+    <div class="full"><label for="idea">Tu emprendimiento o idea, en pocas palabras</label><textarea id="idea"></textarea></div>
+    <div class="full"><label class="check"><input type="checkbox" id="ok" required> Autorizo el uso de mis datos solo para contactarme sobre este taller.</label></div>
+    <div class="full" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="btn main" type="submit" id="send">Enviar inscripción</button><p id="msg" role="status"></p></div>
+  </form>
+</div></section>
+
+<footer class="band"><div class="in">
+  <div><b>Emprendiendo desde la fe</b><br>COV Mar Adentro 2026 · Modelo samaritano</div>
+  <div>Contacto: por confirmar<br>Taller inspirado en la espiritualidad de los Talleres de Oración y Vida</div>
+</div></footer>
+
+<script>
+{
+const S=[
+["Emprender como una vocación dada por Dios","Mentalidad emprendedora, propósito personal y corporativo","Jr 1, 5 · Gn 1, 1-31","Iniciamos con la oración de consagración del intelecto. El deseo de innovar es respuesta a la vocación divina: tu empresa es el lienzo donde Dios sigue pintando la creación."],
+["Emprender junto con Dios: nuestro principal socio","Estructura de sociedades, visión a largo plazo y valores corporativos","1 S 16, 1-13","Invitamos a Dios a la junta directiva. Cuando los recursos parecen insuficientes, la gracia completa la misión: dependencia confiada en la Providencia."],
+["De la idea a los cimientos: construir sobre la roca","Lean Startup, producto mínimo viable, Business Model Canvas y bases legales","Ex 14 · Mt 7, 24-27","Ni esperar el plan perfecto ni empezar en desorden: avanzar como ante el mar Rojo, con estructura operativa y moral firme desde el día cero."],
+["Design Thinking: pensar en el usuario como prójimo","Mapas de empatía y validación de necesidades del cliente","1 P 4, 10-11","La innovación como acto de amor: salir del ego creador para escuchar de verdad la necesidad del hermano."],
+["¿Aporto felicidad a los interesados?","Teoría de stakeholders y propuesta de valor integral","1 Co 12, 4-11","La empresa como cuerpo donde todos importan: productos y experiencias que elevan la dignidad humana y la alegría del Evangelio."],
+["Marketing y ventas: comunicar la verdad","Go-to-market, embudos de venta y publicidad responsable","Ef 4, 25 · Pr 11, 1","La diferencia entre persuadir y manipular. Técnicas de venta donde la promesa de valor es 100 % real."],
+["Resiliencia y perseverancia en la dificultad","Gestión de crisis, pivotar o perseverar, inteligencia emocional","St 1, 2-8 · Mt 17, 14-20","Emprender tiene sus viernes santos. Herramientas para sortear crisis y una fe que madura en la prueba."],
+["Tomar decisiones y dejar que Dios nos guíe","Matrices de decisión, datos frente a intuición, planeación operativa","Pr 16, 1-8 · Pr 10, 2-5","El discernimiento ignaciano aplicado a los negocios: ¿esta oportunidad es de Dios o una distracción?"],
+["Gerenciar y liderar con corrección fraterna","Liderazgo de equipos, talento humano, conflictos y feedback","Col 3, 22-4, 1 · Mt 18, 15-17","Liderazgo de servicio, salarios justos y una retroalimentación que hace crecer sin herir la dignidad."],
+["Cómo relacionarnos con el dinero desde la fe","Finanzas básicas, rentabilidad, reinversión y presupuestos","Mt 25, 14-30 · 2 Ts 3, 6-12","Somos administradores, no dueños. La rentabilidad ética es el oxígeno del negocio; honestidad tributaria y generosidad."],
+["La empresa y el bien común","Responsabilidad social, impacto ambiental y economía de comunión","Mt 25, 35-40","Solidaridad y subsidiariedad según la Doctrina Social de la Iglesia: cuidar la Casa Común y el tejido social."],
+["Casos de estudio: santos y testigos emprendedores","Benchmarking y modelado de buenas prácticas directivas","Hb 12, 1-2","Biografías que muestran que santidad y éxito empresarial pueden ir juntos, y mentores espirituales para el camino."]];
+document.getElementById('grid12').innerHTML=S.map((s,i)=>`<article class="ses"><div class="n">${i+1}</div><h3>${s[0]}</h3><div class="tec">${s[1]}</div><p class="pal">${s[2]}</p><details><summary>Ver resumen</summary><p>${s[3]}</p></details></article>`).join('');
+
+// escena: amanecer en mar abierto con barca
+let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+let waves='';for(let k=0;k<5;k++){const y=560+k*60,c=['#2f6e9c','#24608d','#1d557f','#164a71','#123f62'][k];let d=`M0 ${y}`;for(let x=0;x<=1440;x+=120){d+=` Q${x+60} ${y-14-r()*12} ${x+120} ${y}`}waves+=`<path d="${d} V860 H0Z" fill="${c}"/>`}
+let glints='';for(let k=0;k<40;k++){const x=1080+(r()-.5)*360*(1+k/30),y=560+r()*260;glints+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${(18+r()*40).toFixed(0)}" height="3" rx="1.5" fill="#ffd9a8" opacity="${(.25+r()*.45).toFixed(2)}"/>`}
+document.getElementById('scene').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5c86"/><stop offset=".55" stop-color="#d98a6a"/><stop offset="1" stop-color="#f6c88f"/></linearGradient><radialGradient id="sun"><stop offset="0" stop-color="#fff3d6"/><stop offset=".5" stop-color="#ffd59a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd59a" stop-opacity="0"/></radialGradient></defs>
+<rect width="1440" height="860" fill="url(#sky)"/><circle cx="1120" cy="560" r="260" fill="url(#sun)"/><circle cx="1120" cy="560" r="70" fill="#fff1d2"/>
+<path d="M0 548 C200 530 330 540 460 548 S700 552 760 550 L760 562 H0Z" fill="#7d6f86" opacity=".55"/>
+<path d="M1180 556 C1260 520 1340 528 1440 540 V562 H1180Z" fill="#7d6f86" opacity=".5"/>
+${waves}${glints}
+<g id="boatpos"><g id="boat">
+ <path d="M70 -330 V150" stroke="#10263a" stroke-width="7"/>
+ <path d="M48 -300 H92" stroke="#10263a" stroke-width="6" stroke-linecap="round"/>
+ <path d="M78 -280 C160 -190 190 -40 196 108 L78 108Z" fill="#fbf3e4"/><path d="M78 -280 C120 -200 140 -80 140 108 L78 108Z" fill="#efe1c8"/>
+ <path d="M62 -250 C10 -170 -14 -60 -20 108 L62 108Z" fill="#f2e6d0"/>
+ <path d="M-90 112 H250 L210 182 H-50Z" fill="#10263a"/><path d="M-90 112 H250 L242 126 H-82Z" fill="#c55d34"/>
+ <path d="M-60 192 h300" stroke="#0e3554" stroke-width="10" opacity=".6"/>
+</g></g>`;
+const place=()=>{const w=innerWidth,bp=document.getElementById('boatpos');bp.setAttribute('transform',w<700?'translate(830 590) scale(.36) translate(0 -170)':w<1100?'translate(980 470) scale(.85)':'translate(1040 470)')};place();addEventListener('resize',place);
+
+// formulario
+const f=document.getElementById('f'),msg=document.getElementById('msg'),send=document.getElementById('send');
+let db=null,uid=null;
+const say=(t,c)=>{msg.textContent=t;msg.className=c||''};
+(async()=>{try{db=await window.claude?.use?.('db');const u=await window.claude?.use?.('user');uid=u?await u.id():null}catch(e){db=null}})();
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v('nombre')||!v('tel')||!v('parroquia')){say('Por favor completa nombre, celular y parroquia.','err');return}
+  if(!document.getElementById('ok').checked){say('Necesitamos tu autorización para contactarte.','err');return}
+  if(!db||!uid){say('Las inscripciones en línea se habilitarán muy pronto. Mientras tanto, pregunta por el taller en tu parroquia.','err');return}
+  send.disabled=true;say('Enviando…');
+  try{
+    await db.collection('inscripciones').doc(uid).set({perfil:f.querySelector('input[name=perfil]:checked').value,nombre:v('nombre'),telefono:v('tel'),email:v('email'),ciudad:v('ciudad'),parroquia:v('parroquia'),idea:v('idea'),fecha:new Date().toISOString()});
+    f.reset();say('¡Gracias! Recibimos tu inscripción. Pronto te contactaremos. Dios te bendiga.','ok');
+  }catch(err){say('No se pudo enviar. Intenta de nuevo en un momento.','err')}
+  send.disabled=false;
+});
+}
+</script>
+
+</body>
+</html>

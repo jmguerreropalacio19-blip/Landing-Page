@@ -2,13 +2,14 @@
 (() => {
   // ---- Configuración de contacto: completar antes de publicar ----
   const CONFIG = {
-    // Correo que recibe las solicitudes (vía FormSubmit; el primer envío llega con un enlace de activación)
-    // Alias de FormSubmit: entrega en el correo de gerencia sin exponer la dirección en la página
+    // Envío principal: Web3Forms (la access key es pública por diseño; entrega en el correo de gerencia
+    // configurado en la cuenta de Web3Forms, sin exponer la dirección en la página)
+    web3formsKey: '6212574e-85ca-4ccb-a4e5-1244e9c6b696',
+    // Respaldo: alias de FormSubmit (mismo correo de gerencia)
     formEndpoint: 'https://formsubmit.co/ajax/04be412f55bc2ccceeebfee155dd7d81',
     // Celular para el aviso por WhatsApp, formato internacional sin '+' (Colombia 57 + 310 395 5790)
     whatsapp: '573103955790',
-    // Aviso automático por WhatsApp (CallMeBot) cuando llega una solicitud.
-    // Pegue aquí la apikey que CallMeBot envía al activar el número; vacío = sin aviso.
+    // Aviso automático por WhatsApp (CallMeBot) cuando llega una solicitud; vacío = sin aviso.
     callmebotApiKey: '9143839'
   };
 
@@ -135,22 +136,21 @@
 
   const THANKS = 'Gracias. Recibimos su solicitud y le escribiremos pronto.';
 
-  // Regreso del envío clásico (plan B): FormSubmit redirige aquí con ?enviado=1
+  // Regreso del envío clásico (plan C): el servicio redirige aquí con ?enviado=1
   if (new URLSearchParams(location.search).get('enviado') === '1') {
     msg.textContent = THANKS;
     history.replaceState(null, '', location.pathname + '#contacto');
     notifyWhatsApp();
   }
 
-  // Plan B: envío clásico del formulario (sin fetch ni CORS). Si FormSubmit
-  // necesita algo (p. ej. reactivación), el navegador muestra su página.
+  // Plan C: envío clásico del formulario a Web3Forms (sin fetch ni CORS)
   function classicSubmit(fields) {
     const f = document.createElement('form');
     f.method = 'POST';
-    f.action = CONFIG.formEndpoint.replace('/ajax/', '/');
+    f.action = 'https://api.web3forms.com/submit';
     f.style.display = 'none';
-    const next = location.origin + location.pathname + '?enviado=1#contacto';
-    Object.entries({ ...fields, _next: next }).forEach(([k, v]) => {
+    const redirect = location.origin + location.pathname + '?enviado=1#contacto';
+    Object.entries({ access_key: CONFIG.web3formsKey, ...fields, redirect }).forEach(([k, v]) => {
       const i = document.createElement('input');
       i.type = 'hidden'; i.name = k; i.value = v ?? '';
       f.appendChild(i);
@@ -159,46 +159,50 @@
     f.submit();
   }
 
+  async function postJSON(url, body) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || out.success === 'false' || out.success === false) throw new Error(out.message || `HTTP ${res.status}`);
+    return out;
+  }
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
-    const fields = {
-      _subject: `Plazuela del Country – solicitud de ${d.nombre}`,
-      _template: 'table', _captcha: 'false', _replyto: d.correo,
-      Nombre: d.nombre, Empresa: d.empresa, Correo: d.correo, 'Teléfono': d.telefono, Perfil: d.perfil, Mensaje: d.mensaje
-    };
+    const subject = `Plazuela del Country – solicitud de ${d.nombre}`;
+    const data = { Nombre: d.nombre, Empresa: d.empresa, Correo: d.correo, 'Teléfono': d.telefono, Perfil: d.perfil, Mensaje: d.mensaje };
+    const w3f = { subject, from_name: 'Plazuela del Country (web)', replyto: d.correo, botcheck: '', ...data };
 
-    // Envío automático al correo
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; msg.style.color = ''; msg.textContent = 'Enviando…';
+    const done = () => { form.reset(); msg.textContent = THANKS; btn.disabled = false; };
+
+    // 1) Web3Forms
     try {
-      const res = await fetch(CONFIG.formEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(fields)
-      });
-      const out = await res.json().catch(() => ({}));
-      if (!res.ok || out.success === 'false' || out.success === false) throw new Error(out.message || `HTTP ${res.status}`);
-      form.reset();
-      msg.textContent = THANKS;
-      notifyWhatsApp();
+      await postJSON('https://api.web3forms.com/submit', { access_key: CONFIG.web3formsKey, ...w3f });
+      notifyWhatsApp(); return done();
+    } catch (err) { console.warn('Web3Forms falló:', err && err.message); }
+
+    // 2) Respaldo: FormSubmit
+    try {
+      await postJSON(CONFIG.formEndpoint, { _subject: subject, _template: 'table', _captcha: 'false', _replyto: d.correo, ...data });
+      notifyWhatsApp(); return done();
+    } catch (err) { console.warn('FormSubmit falló:', err && err.message); }
+
+    // 3) Si ambos correos fallan, la solicitud completa llega por WhatsApp
+    const lead = `Plazuela del Country – SOLICITUD (el correo falló)\nNombre: ${d.nombre}\nEmpresa: ${d.empresa || '-'}\nCorreo: ${d.correo}\nTeléfono: ${d.telefono || '-'}\nPerfil: ${d.perfil}\nMensaje: ${d.mensaje || '-'}`;
+    if (notifyWhatsApp(lead)) return done();
+
+    // 4) Último recurso: envío clásico
+    try { classicSubmit(w3f); }
+    catch {
+      msg.style.color = '#b23a2e';
+      msg.innerHTML = `No pudimos enviar su solicitud en este momento. Por favor intente de nuevo o escríbanos <a href="${waLink('Hola, me interesa recibir información de Plazuela del Country.')}" target="_blank" rel="noopener">por WhatsApp</a>.`;
       btn.disabled = false;
-    } catch (err) {
-      console.warn('FormSubmit (ajax) falló:', err && err.message);
-      // Si el correo falla (p. ej. FormSubmit caído), la solicitud completa llega por WhatsApp
-      const lead = `Plazuela del Country – SOLICITUD (el correo falló)\nNombre: ${d.nombre}\nEmpresa: ${d.empresa || '-'}\nCorreo: ${d.correo}\nTeléfono: ${d.telefono || '-'}\nPerfil: ${d.perfil}\nMensaje: ${d.mensaje || '-'}`;
-      if (notifyWhatsApp(lead)) {
-        form.reset();
-        msg.textContent = THANKS;
-        btn.disabled = false;
-        return;
-      }
-      try { classicSubmit(fields); }
-      catch {
-        msg.style.color = '#b23a2e';
-        msg.innerHTML = `No pudimos enviar su solicitud en este momento. Por favor intente de nuevo o escríbanos <a href="${waLink('Hola, me interesa recibir información de Plazuela del Country.')}" target="_blank" rel="noopener">por WhatsApp</a>.`;
-        btn.disabled = false;
-      }
     }
   });
 })();

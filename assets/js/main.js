@@ -132,9 +132,40 @@
     fetch(url, { mode: 'no-cors' }).catch(() => {});
   }
 
+  const THANKS = 'Gracias. Recibimos su solicitud y le escribiremos pronto.';
+
+  // Regreso del envío clásico (plan B): FormSubmit redirige aquí con ?enviado=1
+  if (new URLSearchParams(location.search).get('enviado') === '1') {
+    msg.textContent = THANKS;
+    history.replaceState(null, '', location.pathname + '#contacto');
+    notifyWhatsApp();
+  }
+
+  // Plan B: envío clásico del formulario (sin fetch ni CORS). Si FormSubmit
+  // necesita algo (p. ej. reactivación), el navegador muestra su página.
+  function classicSubmit(fields) {
+    const f = document.createElement('form');
+    f.method = 'POST';
+    f.action = CONFIG.formEndpoint.replace('/ajax/', '/');
+    f.style.display = 'none';
+    const next = location.origin + location.pathname + '?enviado=1#contacto';
+    Object.entries({ ...fields, _next: next }).forEach(([k, v]) => {
+      const i = document.createElement('input');
+      i.type = 'hidden'; i.name = k; i.value = v ?? '';
+      f.appendChild(i);
+    });
+    document.body.appendChild(f);
+    f.submit();
+  }
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
+    const fields = {
+      _subject: `Plazuela del Country – solicitud de ${d.nombre}`,
+      _template: 'table', _captcha: 'false', _replyto: d.correo,
+      Nombre: d.nombre, Empresa: d.empresa, Correo: d.correo, 'Teléfono': d.telefono, Perfil: d.perfil, Mensaje: d.mensaje
+    };
 
     // Envío automático al correo
     const btn = form.querySelector('button[type="submit"]');
@@ -143,20 +174,22 @@
       const res = await fetch(CONFIG.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `Plazuela del Country – solicitud de ${d.nombre}`,
-          _template: 'table', _captcha: 'false', _replyto: d.correo,
-          Nombre: d.nombre, Empresa: d.empresa, Correo: d.correo, 'Teléfono': d.telefono, Perfil: d.perfil, Mensaje: d.mensaje
-        })
+        body: JSON.stringify(fields)
       });
       const out = await res.json().catch(() => ({}));
-      if (!res.ok || out.success === 'false' || out.success === false) throw new Error(out.message || 'error');
+      if (!res.ok || out.success === 'false' || out.success === false) throw new Error(out.message || `HTTP ${res.status}`);
       form.reset();
-      msg.textContent = 'Gracias. Recibimos su solicitud y le escribiremos pronto.';
+      msg.textContent = THANKS;
       notifyWhatsApp();
-    } catch {
-      msg.style.color = '#b23a2e';
-      msg.innerHTML = `No pudimos enviar su solicitud en este momento. Por favor intente de nuevo o escríbanos <a href="${waLink('Hola, me interesa recibir información de Plazuela del Country.')}" target="_blank" rel="noopener">por WhatsApp</a>.`;
-    } finally { btn.disabled = false; }
+      btn.disabled = false;
+    } catch (err) {
+      console.warn('FormSubmit (ajax) falló, se usa el envío clásico:', err && err.message);
+      try { classicSubmit(fields); }
+      catch {
+        msg.style.color = '#b23a2e';
+        msg.innerHTML = `No pudimos enviar su solicitud en este momento. Por favor intente de nuevo o escríbanos <a href="${waLink('Hola, me interesa recibir información de Plazuela del Country.')}" target="_blank" rel="noopener">por WhatsApp</a>.`;
+        btn.disabled = false;
+      }
+    }
   });
 })();

@@ -9,7 +9,7 @@
     whatsapp: '573103955790',
     // Aviso automático por WhatsApp (CallMeBot) cuando llega una solicitud.
     // Pegue aquí la apikey que CallMeBot envía al activar el número; vacío = sin aviso.
-    callmebotApiKey: ''
+    callmebotApiKey: '9143839'
   };
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -124,12 +124,13 @@
   const waBtn = $('#waDirect');
   if (waBtn) waBtn.href = waLink('Hola, me interesa recibir información de Plazuela del Country.');
 
-  // Aviso corto al WhatsApp del equipo: solo informa que llegó un correo (sin datos del prospecto).
-  function notifyWhatsApp() {
-    if (!CONFIG.callmebotApiKey) return;
-    const text = 'Plazuela del Country: llegó una nueva solicitud de un prospecto al correo de gerencia. Revise la bandeja de entrada.';
+  // Aviso al WhatsApp del equipo (CallMeBot). Normalmente solo avisa que llegó un correo;
+  // si el correo falla, envía la solicitud completa para no perderla.
+  function notifyWhatsApp(text = 'Plazuela del Country: llegó una nueva solicitud de un prospecto al correo de gerencia. Revise la bandeja de entrada.') {
+    if (!CONFIG.callmebotApiKey) return false;
     const url = `https://api.callmebot.com/whatsapp.php?phone=${CONFIG.whatsapp}&text=${encodeURIComponent(text)}&apikey=${encodeURIComponent(CONFIG.callmebotApiKey)}`;
     fetch(url, { mode: 'no-cors' }).catch(() => {});
+    return true;
   }
 
   const THANKS = 'Gracias. Recibimos su solicitud y le escribiremos pronto.';
@@ -183,7 +184,15 @@
       notifyWhatsApp();
       btn.disabled = false;
     } catch (err) {
-      console.warn('FormSubmit (ajax) falló, se usa el envío clásico:', err && err.message);
+      console.warn('FormSubmit (ajax) falló:', err && err.message);
+      // Si el correo falla (p. ej. FormSubmit caído), la solicitud completa llega por WhatsApp
+      const lead = `Plazuela del Country – SOLICITUD (el correo falló)\nNombre: ${d.nombre}\nEmpresa: ${d.empresa || '-'}\nCorreo: ${d.correo}\nTeléfono: ${d.telefono || '-'}\nPerfil: ${d.perfil}\nMensaje: ${d.mensaje || '-'}`;
+      if (notifyWhatsApp(lead)) {
+        form.reset();
+        msg.textContent = THANKS;
+        btn.disabled = false;
+        return;
+      }
       try { classicSubmit(fields); }
       catch {
         msg.style.color = '#b23a2e';
